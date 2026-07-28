@@ -82,22 +82,3 @@ Turismo/
 ├── database/               # SQLite (auto-generada)
 └── uploads/                # Archivos subidos
 ```
-
-## Base de datos MySQL (opcional)
-
-Si deseas usar MySQL en lugar de SQLite:
-
-1. Abrir phpMyAdmin
-2. Importar el archivo `turismo.sql`
-3. Modificar `config.py` y `models/db.py` para usar MySQL
-
-## tecnologías
-
-- **Backend:** Flask 3.x, Flask-Login, Werkzeug
-- **Frontend:** Materialize CSS 1.0, JavaScript vanilla
-- **Fuentes:** Poppins (Google Fonts), Material Icons
-- **Base de datos:** SQLite (dev) / MySQL (producción)
-
-## Licencia
-
-Proyecto académico - Departamento del Chocó, 2026
