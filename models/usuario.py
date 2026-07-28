@@ -146,6 +146,13 @@ class Usuario(UserMixin):
     def _from_row(row):
         if not isinstance(row, dict):
             row = dict(row)
+        fecha = row.get('fecha_registro')
+        if isinstance(fecha, str):
+            from datetime import datetime
+            try:
+                fecha = datetime.strptime(fecha, '%Y-%m-%d %H:%M:%S')
+            except ValueError:
+                pass
         return Usuario(
             id=row['id'],
             nombre=row['nombre'],
@@ -154,7 +161,7 @@ class Usuario(UserMixin):
             rol=row['rol'],
             telefono=row.get('telefono', '') or '',
             bio=row.get('bio', '') or '',
-            fecha_registro=row.get('fecha_registro'))
+            fecha_registro=fecha)
 
     # ── Validaciones ──
     @staticmethod

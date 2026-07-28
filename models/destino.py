@@ -131,6 +131,13 @@ class Destino:
     def _from_row(row):
         if not isinstance(row, dict):
             row = dict(row)
+        fecha = row.get('fecha_creacion')
+        if isinstance(fecha, str):
+            from datetime import datetime
+            try:
+                fecha = datetime.strptime(fecha, '%Y-%m-%d %H:%M:%S')
+            except ValueError:
+                pass
         return Destino(
             id=row['id'],
             nombre=row['nombre'],
@@ -143,7 +150,7 @@ class Destino:
             actividades=row.get('actividades') or '',
             accesos=row.get('accesos') or '',
             activo=row.get('activo', 1),
-            fecha_creacion=row.get('fecha_creacion'))
+            fecha_creacion=fecha)
 
     @staticmethod
     def validate(data):
