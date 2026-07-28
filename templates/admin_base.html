@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin - Chocó Turismo{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon/apple-icon-180x180.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='favicon/manifest.json') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar-fixed">
+        <div class="admin-sidebar-header">
+            <i class="material-icons admin-logo-icon">terrain</i>
+            <span class="admin-logo-text">Chocó Turismo</span>
+            <span class="admin-logo-sub">Panel de Administración</span>
+        </div>
+        <div class="divider" style="margin:0;background:rgba(255,255,255,0.1)"></div>
+        <ul class="admin-sidebar-nav">
+            <li class="{{ 'active' if active == 'inicio' else '' }}">
+                <a href="{{ url_for('admin.admin_panel') }}">
+                    <i class="material-icons">dashboard</i>Inicio
+                </a>
+            </li>
+            <li class="{{ 'active' if active == 'destinos' else '' }}">
+                <a href="{{ url_for('admin.destinos_lista') }}">
+                    <i class="material-icons">place</i>Destinos
+                </a>
+            </li>
+            <li class="{{ 'active' if active == 'nuevo' else '' }}">
+                <a href="{{ url_for('admin.destino_nuevo') }}">
+                    <i class="material-icons">add_circle</i>Agregar Destino
+                </a>
+            </li>
+            <li class="{{ 'active' if active == 'usuarios' else '' }}">
+                <a href="{{ url_for('admin.usuarios_lista') }}">
+                    <i class="material-icons">people</i>Usuarios
+                </a>
+            </li>
+            <li class="{{ 'active' if active == 'perfil' else '' }}">
+                <a href="{{ url_for('main.panel') }}">
+                    <i class="material-icons">explore</i>Panel Usuario
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('main.index') }}">
+                    <i class="material-icons">public</i>Ver Sitio
+                </a>
+            </li>
+        </ul>
+        <div class="admin-sidebar-footer">
+            <div class="divider" style="margin:0;background:rgba(255,255,255,0.1)"></div>
+            <div class="admin-user-info">
+                <i class="material-icons admin-user-avatar">account_circle</i>
+                <div class="admin-user-details">
+                    <span class="admin-user-name">{{ current_user.nombre }} {{ current_user.apellido }}</span>
+                    <span class="admin-user-role">Administrador</span>
+                </div>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="admin-logout-btn">
+                <i class="material-icons">logout</i>Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="admin-sidebar-overlay" class="admin-sidebar-overlay"></div>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button id="admin-sidebar-toggle" class="admin-sidebar-toggle-btn">
+        <i class="material-icons">menu</i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-content">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <h5 class="admin-page-title">{% block page_title %}Dashboard{% endblock %}</h5>
+                </div>
+                <div class="admin-topbar-right">
+                    <span class="admin-date grey-text">{{ today if today else '' }}</span>
+                    <a href="{{ url_for('admin.destino_nuevo') }}" class="btn-small green darken-2 waves-effect tooltipped" data-tooltip="Nuevo Destino" style="margin-left:10px;">
+                        <i class="material-icons left">add</i>Nuevo
+                    </a>
+                    <a href="{{ url_for('auth.logout') }}" class="btn-small red darken-1 waves-effect tooltipped" data-tooltip="Cerrar Sesión" style="margin-left:10px;">
+                        <i class="material-icons left">logout</i>Salir
+                    </a>
+                </div>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div id="flash-messages" data-messages='{{ messages | tojson }}' style="display:none;"></div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Page Content -->
+            {% block admin_content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top-btn" id="scroll-top-btn" title="Volver arriba">
+        <i class="material-icons">keyboard_arrow_up</i>
+    </button>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="confirm-delete-modal" class="modal">
+        <div class="modal-content center-align">
+            <i class="material-icons medium red-text">warning</i>
+            <h5 class="red-text text-darken-1">Confirmar Eliminación</h5>
+            <p id="confirm-delete-text" style="margin-top:15px;font-size:1.05rem;"></p>
+            <p class="grey-text" style="font-size:0.85rem;">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer center-align">
+            <a href="#!" class="modal-close btn-flat grey-text waves-effect" style="margin-right:10px;">
+                <i class="material-icons left">close</i>Cancelar
+            </a>
+            <form id="confirm-delete-form" method="POST" style="display:inline;">
+                <button type="submit" class="btn red darken-1 waves-effect">
+                    <i class="material-icons left">delete</i>Eliminar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+        var toggle = document.getElementById('admin-sidebar-toggle');
+        var sidebar = document.getElementById('admin-sidebar');
+        var overlay = document.getElementById('admin-sidebar-overlay');
+
+        if(toggle && sidebar){
+            toggle.addEventListener('click', function(){
+                sidebar.classList.toggle('open');
+                if(overlay) overlay.classList.toggle('active');
+            });
+        }
+        if(overlay){
+            overlay.addEventListener('click', function(){
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+        }
+    });
+    </script>
+    {% block admin_scripts %}{% endblock %}
+</body>
+</html>

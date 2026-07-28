@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}500 - Error del servidor{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <i class="material-icons error-icon" style="color:#e53935;">error_outline</i>
+        <div class="error-code error-code-500">500</div>
+        <h5>Error interno del servidor</h5>
+        <p>Algo salió mal de nuestro lado. Por favor, intenta de nuevo más tarde.</p>
+        <a href="{{ url_for('main.index') }}" class="btn-large green darken-2 waves-effect">
+            <i class="material-icons left">home</i>Volver al Inicio
+        </a>
+    </div>
+</section>
+{% endblock %}

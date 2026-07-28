@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chocó Turismo{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon/apple-icon-180x180.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='favicon/manifest.json') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+
+    <!-- Loader -->
+    <div class="page-loader" id="page-loader">
+        <i class="material-icons loader-icon">terrain</i>
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Cargando...</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="main-nav">
+        <div class="nav-wrapper green darken-2">
+            <a href="{{ url_for('main.index') }}" class="brand-logo">
+                <i class="material-icons left">terrain</i>
+                <span>Chocó Turismo</span>
+            </a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('main.index') }}"><i class="material-icons left">home</i>Inicio</a></li>
+                    {% if current_user.is_admin %}
+                        <li><a href="{{ url_for('admin.admin_panel') }}"><i class="material-icons left">admin_panel_settings</i>Admin</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('main.panel') }}"><i class="material-icons left">explore</i>Explorar</a></li>
+                    {% endif %}
+                    <!-- Dropdown Trigger -->
+                    <li>
+                        <a class="dropdown-trigger" href="#!" data-target="user-dropdown">
+                            <i class="material-icons left">account_circle</i>{{ current_user.nombre }}
+                            <i class="material-icons right">arrow_drop_down</i>
+                        </a>
+                    </li>
+                {% else %}
+                    <li><a href="{{ url_for('main.index') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('auth.login') }}">Iniciar Sesión</a></li>
+                    <li><a href="{{ url_for('auth.register') }}" class="btn-small amber darken-2 black-text waves-effect">Registrarse</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- User Dropdown -->
+    {% if current_user.is_authenticated %}
+    <ul id="user-dropdown" class="dropdown-content">
+        <li class="user-dropdown-header">
+            <i class="material-icons large green-text">account_circle</i>
+            <span class="dropdown-user-name">{{ current_user.nombre }} {{ current_user.apellido }}</span>
+            <span class="dropdown-user-email grey-text">{{ current_user.email }}</span>
+            <span class="badge green white-text dropdown-user-role">{{ current_user.rol | capitalize }}</span>
+        </li>
+        <li><div class="divider" style="margin:0;"></div></li>
+        {% if not current_user.is_admin %}
+        <li><a href="{{ url_for('main.panel') }}"><i class="material-icons">explore</i>Explorar Destinos</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('main.index') }}"><i class="material-icons">home</i>Inicio</a></li>
+        <li><div class="divider" style="margin:0;"></div></li>
+        <li>
+            <a href="{{ url_for('auth.logout') }}" class="green-text text-darken-1">
+                <i class="material-icons">logout</i>Cerrar Sesión
+            </a>
+        </li>
+    </ul>
+
+    <!-- Sidenav Móvil -->
+    <ul class="sidenav" id="mobile-nav">
+        {% if current_user.is_authenticated %}
+            <li>
+                <div class="user-view">
+                    <div class="background green darken-3">
+                        <img src="{{ url_for('static', filename='img/nuqui.jpg') }}" alt="Chocó">
+                    </div>
+                    <a href="#!"><span class="white-text name flow-text">{{ current_user.nombre }} {{ current_user.apellido }}</span></a>
+                    <a href="#!"><span class="white-text email">{{ current_user.email }}</span></a>
+                    <span class="badge white green-text darken-2" style="margin-top:5px;margin-left:15px;font-size:0.7rem;">{{ current_user.rol | capitalize }}</span>
+                </div>
+            </li>
+            <li><a href="{{ url_for('main.index') }}" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+            {% if current_user.is_admin %}
+                <li><a href="{{ url_for('admin.admin_panel') }}" class="sidenav-close"><i class="material-icons">admin_panel_settings</i>Panel Admin</a></li>
+            {% else %}
+                <li><a href="{{ url_for('main.panel') }}" class="sidenav-close"><i class="material-icons">explore</i>Explorar Destinos</a></li>
+            {% endif %}
+            <li><div class="divider"></div></li>
+            <li>
+                <a href="{{ url_for('auth.logout') }}" class="sidenav-close green-text text-darken-1">
+                    <i class="material-icons">logout</i>Cerrar Sesión
+                </a>
+            </li>
+        {% else %}
+            <li>
+                <div class="user-view" style="height:140px;">
+                    <div class="background green darken-3">
+                        <img src="{{ url_for('static', filename='img/nuqui.jpg') }}" alt="Chocó">
+                    </div>
+                    <a href="#!"><span class="white-text name flow-text">Chocó Turismo</span></a>
+                    <a href="#!"><span class="white-text email">Directorio Turístico</span></a>
+                </div>
+            </li>
+            <li><a href="{{ url_for('main.index') }}" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+            <li><a href="{{ url_for('auth.login') }}" class="sidenav-close"><i class="material-icons">login</i>Iniciar Sesión</a></li>
+            <li><a href="{{ url_for('auth.register') }}" class="sidenav-close"><i class="material-icons">person_add</i>Registrarse</a></li>
+        {% endif %}
+    </ul>
+
+    {% endif %}
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="flash-messages" data-messages='{{ messages | tojson }}' style="display:none;"></div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top-btn" id="scroll-top-btn" title="Volver arriba">
+        <i class="material-icons">keyboard_arrow_up</i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="page-footer green darken-2">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m4">
+                    <h5 class="white-text"><i class="material-icons left">terrain</i>Chocó Turismo</h5>
+                    <p class="grey-text text-lighten-4" style="line-height:1.6;">
+                        Directorio Turístico Digital del Departamento del Chocó.
+                        Descubre las maravillas naturales y culturales del Pacífico colombiano.
+                    </p>
+                </div>
+                <div class="col s12 m4">
+                    <h5 class="white-text">Enlaces</h5>
+                    <ul>
+                        <li><a class="grey-text text-lighten-3" href="{{ url_for('main.index') }}">Inicio</a></li>
+                        {% if current_user.is_authenticated %}
+                            <li><a class="grey-text text-lighten-3" href="{{ url_for('main.panel') if not current_user.is_admin else url_for('admin.admin_panel') }}">Mi Panel</a></li>
+                        {% else %}
+                            <li><a class="grey-text text-lighten-3" href="{{ url_for('auth.login') }}">Iniciar Sesión</a></li>
+                            <li><a class="grey-text text-lighten-3" href="{{ url_for('auth.register') }}">Crear Cuenta</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col s12 m4">
+                    <h5 class="white-text">Contacto</h5>
+                    <ul>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">location_on</i> Quibdó, Chocó</li>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">email</i> info@chocoturismo.com</li>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">phone</i> +57 600 123 456</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright green darken-3">
+            <div class="container">
+                &copy; 2026 Chocó Turismo. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

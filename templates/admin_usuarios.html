@@ -1,0 +1,74 @@
+{% extends "admin_base.html" %}
+{% block title %}Usuarios - Admin{% endblock %}
+{% block page_title %}Gestión de Usuarios{% endblock %}
+
+{% block admin_content %}
+<div class="row" style="margin-bottom:0">
+    <p class="grey-text">{{ usuarios|length }} usuario(s) registrado(s)</p>
+</div>
+
+<div class="card z-depth-1">
+    <div class="card-content" style="padding:0;">
+        <table class="admin-table striped highlight">
+            <thead>
+                <tr>
+                    <th style="width:60px">ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th class="center" style="width:120px">Rol</th>
+                    <th class="center" style="width:100px">Registro</th>
+                    <th class="center" style="width:140px">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td><span class="grey-text">{{ u.id }}</span></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <i class="material-icons small grey-text" style="font-size:1.4rem;">account_circle</i>
+                            <div>
+                                <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="grey-text text-darken-1">{{ u.email }}</span></td>
+                    <td><span class="grey-text">{{ u.telefono if u.telefono else '—' }}</span></td>
+                    <td class="center">
+                        {% if u.rol == 'administrador' %}
+                            <span class="badge amber lighten-2 amber-text text-darken-3">
+                                <i class="material-icons tiny">admin_panel_settings</i> Admin
+                            </span>
+                        {% else %}
+                            <span class="badge blue lighten-3 blue-text text-darken-2">
+                                <i class="material-icons tiny">person</i> Usuario
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="center grey-text" style="font-size:0.82rem;">{{ u.fecha_registro.strftime('%Y-%m-%d') if u.fecha_registro else '—' }}</td>
+                    <td class="center">
+                        {% if u.id != current_user.id %}
+                            <form action="{{ url_for('admin.usuario_cambiar_rol', user_id=u.id) }}" method="POST" style="display:inline">
+                                <button type="submit" class="btn-small amber darken-1 waves-effect tooltipped" data-tooltip="Cambiar rol" style="margin-right:4px;">
+                                    <i class="material-icons">swap_horiz</i>
+                                </button>
+                            </form>
+                            <button class="btn-small red darken-1 waves-effect tooltipped delete-trigger" data-tooltip="Eliminar"
+                                data-url="{{ url_for('admin.usuario_eliminar', user_id=u.id) }}"
+                                data-name="{{ u.nombre }}" data-type="usuario">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        {% else %}
+                            <span class="grey-text tooltipped" data-tooltip="Tu cuenta" style="cursor:default;">
+                                <i class="material-icons">lock</i>
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

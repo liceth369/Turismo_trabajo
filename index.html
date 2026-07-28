@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio Turístico Digital - Chocó</title>
+    <meta name="description" content="Descubre la magia del Chocó: playas, selvas, ríos y cultura. Tu guía turística digital del departamento más biodiverso de Colombia.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <div class="preloader-wrapper big active">
+                <div class="spinner-layer spinner-green-only">
+                    <div class="circle-clipper left"><div class="circle"></div></div>
+                    <div class="gap-patch"><div class="circle"></div></div>
+                    <div class="circle-clipper right"><div class="circle"></div></div>
+                </div>
+            </div>
+            <p class="loader-text">Cargando paraíso...</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="transparent z-depth-0" id="main-nav">
+            <div class="nav-wrapper container">
+                <a href="#hero" class="brand-logo">
+                    <i class="material-icons left hide-on-med-and-down">terrain</i>
+                    <span class="brand-text">Chocó Turismo</span>
+                </a>
+                <a href="#" data-target="mobile-nav" class="sidenav-trigger">
+                    <i class="material-icons">menu</i>
+                </a>
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#acerca">Acerca del Chocó</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#login-modal" class="modal-trigger btn-small yellow darken-2 black-text">Login</a></li>
+                    <li><a href="#registro-modal" class="modal-trigger btn-small green darken-1 white-text">Registro</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Sidenav Móvil -->
+        <ul class="sidenav" id="mobile-nav">
+            <li>
+                <div class="user-view">
+                    <div class="background green darken-2">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Chocó">
+                    </div>
+                    <a href="#!"><span class="white-text name flow-text">Chocó Turismo</span></a>
+                    <a href="#!"><span class="white-text email">Descubre el paraíso</span></a>
+                </div>
+            </li>
+            <li><a href="#hero" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
+            <li><a href="#destinos" class="sidenav-close"><i class="material-icons">explore</i>Destinos</a></li>
+            <li><a href="#galeria" class="sidenav-close"><i class="material-icons">photo_library</i>Galería</a></li>
+            <li><a href="#acerca" class="sidenav-close"><i class="material-icons">info</i>Acerca del Chocó</a></li>
+            <li><a href="#contacto" class="sidenav-close"><i class="material-icons">mail</i>Contacto</a></li>
+            <li><div class="divider"></div></li>
+            <li><a href="#login-modal" class="modal-trigger sidenav-close"><i class="material-icons">person</i>Login</a></li>
+            <li><a href="#registro-modal" class="modal-trigger sidenav-close"><i class="material-icons">person_add</i>Registro</a></li>
+        </ul>
+    </header>
+
+    <!-- ===================== -->
+    <!-- HERO: Carrusel + Título + Subtítulo + Botón -->
+    <!-- ===================== -->
+    <section id="hero">
+        <div class="slider">
+            <ul class="slides">
+                <li>
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80" alt="Playas del Chocó">
+                    <div class="caption center-align">
+                        <h3 class="hero-title">Directorio Turístico del Chocó</h3>
+                        <h5 class="hero-subtitle">El paraíso natural y cultural de Colombia te espera</h5>
+                        <a href="#destinos" class="btn-large green darken-1 waves-effect waves-light hero-btn">
+                            <i class="material-icons left">explore</i>Explorar Destinos
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80" alt="Selva del Chocó">
+                    <div class="caption center-align">
+                        <h3 class="hero-title">Biodiversidad Sin Límites</h3>
+                        <h5 class="hero-subtitle">Una de las regiones más biodiversas del planeta</h5>
+                        <a href="#destinos" class="btn-large blue darken-1 waves-effect waves-light hero-btn">
+                            <i class="material-icons left">park</i>Conocer Más
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1920&q=80" alt="Cultura Chocoana">
+                    <div class="caption center-align">
+                        <h3 class="hero-title">Cultura Viva del Pacífico</h3>
+                        <h5 class="hero-subtitle">Tradiciones, música y gastronomía ancestral</h5>
+                        <a href="#destinos" class="btn-large amber darken-2 waves-effect waves-light hero-btn black-text">
+                            <i class="material-icons left">people</i>Nuestra Cultura
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- ¿POR QUÉ VISITAR EL CHOCÓ? -->
+    <!-- ===================== -->
+    <section id="acerca" class="section-scroll">
+        <div class="container">
+            <div class="section-header center-align">
+                <h2 class="green-text text-darken-1">¿Por Qué Visitar el Chocó?</h2>
+                <p class="grey-text text-darken-1 flow-text">Un destino que despierta los sentidos</p>
+                <div class="divider green darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            </div>
+
+            <div class="row">
+                <!-- Naturaleza -->
+                <div class="col s12 m6 l3">
+                    <div class="card-panel center-align hoverable why-card">
+                        <div class="why-icon-wrapper green lighten-1">
+                            <i class="material-icons large white-text">forest</i>
+                        </div>
+                        <h5 class="green-text text-darken-1">Naturaleza</h5>
+                        <p class="grey-text text-darken-2">Selva tropical húmeda, ríos caudalosos, playas vírgenes del Pacífico y una biodiversidad que enamora a cada visitante.</p>
+                        <a href="#destinos" class="btn-small green darken-1 waves-effect">Explorar</a>
+                    </div>
+                </div>
+
+                <!-- Cultura -->
+                <div class="col s12 m6 l3">
+                    <div class="card-panel center-align hoverable why-card">
+                        <div class="why-icon-wrapper blue lighten-1">
+                            <i class="material-icons large white-text">people</i>
+                        </div>
+                        <h5 class="blue-text text-darken-1">Cultura</h5>
+                        <p class="grey-text text-darken-2">Comunidades afrocolombianas e indígenas que preservan tradiciones ancestrales, música, danza y saberes del bosque.</p>
+                        <a href="#destinos" class="btn-small blue darken-1 waves-effect">Descubrir</a>
+                    </div>
+                </div>
+
+                <!-- Gastronomía -->
+                <div class="col s12 m6 l3">
+                    <div class="card-panel center-align hoverable why-card">
+                        <div class="why-icon-wrapper amber lighten-1">
+                            <i class="material-icons large white-text">restaurant</i>
+                        </div>
+                        <h5 class="amber-text text-darken-2">Gastronomía</h5>
+                        <p class="grey-text text-darken-2">Sabor del Pacífico: encocados de coco, pescados frescos, tamal chocoano y la cocina más auténtica de Colombia.</p>
+                        <a href="#destinos" class="btn-small amber darken-2 waves-effect black-text">Probar</a>
+                    </div>
+                </div>
+
+                <!-- Aventura -->
+                <div class="col s12 m6 l3">
+                    <div class="card-panel center-align hoverable why-card">
+                        <div class="why-icon-wrapper red lighten-1">
+                            <i class="material-icons large white-text">hiking</i>
+                        </div>
+                        <h5 class="red-text text-darken-1">Aventura</h5>
+                        <p class="grey-text text-darken-2">Surf, buceo, pesca deportiva, trekking por la selva y avistamiento de ballenas jorobadas en su hábitat natural.</p>
+                        <a href="#destinos" class="btn-small red darken-1 waves-effect">Vivir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- DESTINOS DESTACADOS -->
+    <!-- ===================== -->
+    <section id="destinos" class="section-scroll grey lighten-4">
+        <div class="container">
+            <div class="section-header center-align">
+                <h2 class="blue-text text-darken-1">Destinos Destacados</h2>
+                <p class="grey-text text-darken-1 flow-text">Los tesoros naturales del Chocó</p>
+                <div class="divider blue darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            </div>
+
+            <div class="row">
+
+                <!-- Destino 1: Nuquí -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Nuquí">
+                            <span class="card-title text-shadow">Nuquí</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Nuquí</span>
+                                <span class="dest-categoria chip green lighten-2 white-text"><i class="material-icons tiny">beach_access</i>Playa</span>
+                            </div>
+                            <p class="grey-text text-darken-1">Playas vírgenes, aguas termales y avistamiento de ballenas jorobadas entre julio y octubre.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#nuqui-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destino 2: Bahía Solano -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=600&q=80" alt="Bahía Solano">
+                            <span class="card-title text-shadow">Bahía Solano</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Bahía Solano</span>
+                                <span class="dest-categoria chip blue lighten-2 white-text"><i class="material-icons tiny">surfing</i>Aventura</span>
+                            </div>
+                            <p class="grey-text text-darken-1">Pesca deportiva de clase mundial, buceo en arrecifes de coral y avistamiento de fauna marina.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#bahia-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destino 3: Ensenada de Utría -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Ensenada de Utría">
+                            <span class="card-title text-shadow">Ensenada de Utría</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Nuquí</span>
+                                <span class="dest-categoria chip green lighten-2 white-text"><i class="material-icons tiny">nature</i>Naturaleza</span>
+                            </div>
+                            <p class="grey-text text-darken-1">Santuario de ballenas y delfines rodeado de manglar y selva tropical. Parque Nacional Natural.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#utría-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destino 4: Río Atrato -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Río Atrato">
+                            <span class="card-title text-shadow">Río Atrato</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Quibdó</span>
+                                <span class="dest-categoria chip blue lighten-2 white-text"><i class="material-icons tiny">water</i>Río</span>
+                            </div>
+                            <p class="grey-text text-darken-1">El río más caudaloso del departamento. Navegación y encuentro con comunidades afrocolombianas.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#atrato-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destino 5: Selva del Chocó -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Selva del Chocó">
+                            <span class="card-title text-shadow">Selva del Chocó</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Istmina</span>
+                                <span class="dest-categoria chip green lighten-2 white-text"><i class="material-icons tiny">forest</i>Selva</span>
+                            </div>
+                            <p class="grey-text text-darken-1">Una de las regiones más biodiversas del planeta. Avistamiento de aves, orquídeas y fauna endémica.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#selva-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destino 6: Quibdó -->
+                <div class="col s12 m6 l4 destination-card">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80" alt="Quibdó">
+                            <span class="card-title text-shadow">Quibdó</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="destination-meta">
+                                <span class="dest-municipio"><i class="material-icons tiny">place</i>Quibdó</span>
+                                <span class="dest-categoria chip amber lighten-2 black-text"><i class="material-icons tiny">museum</i>Cultura</span>
+                            </div>
+                            <p class="grey-text text-darken-1">Capital del Chocó. Cultura afrocolombiana, Catedral de San Francisco y gastronomía única.</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#quibdo-modal" class="green-text text-darken-1 modal-trigger">Ver Más <i class="material-icons tiny right">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- ESTADÍSTICAS -->
+    <!-- ===================== -->
+    <section id="estadisticas" class="stats-section green darken-2">
+        <div class="container">
+            <div class="row center-align white-text">
+                <div class="col s12 m4 stat-item">
+                    <i class="material-icons large stat-icon">explore</i>
+                    <h4 class="stats-number" data-target="47">0</h4>
+                    <p class="stat-label">Destinos Turísticos</p>
+                </div>
+                <div class="col s12 m4 stat-item">
+                    <i class="material-icons large stat-icon">location_city</i>
+                    <h4 class="stats-number" data-target="30">0</h4>
+                    <p class="stat-label">Municipios</p>
+                </div>
+                <div class="col s12 m4 stat-item">
+                    <i class="material-icons large stat-icon">group</i>
+                    <h4 class="stats-number" data-target="1250">0</h4>
+                    <p class="stat-label">Usuarios Registrados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- GALERÍA DE IMÁGENES -->
+    <!-- ===================== -->
+    <section id="galeria" class="gallery-section section-scroll">
+        <div class="container">
+            <div class="section-header center-align">
+                <h2 class="green-text text-darken-1">Galería de Imágenes</h2>
+                <p class="grey-text text-darken-1 flow-text">El Chocó en cada fotografía</p>
+                <div class="divider green darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            </div>
+
+            <div class="row">
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Playa del Chocó">
+                            <span class="card-title gallery-label">Playa del Pacífico</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&q=80" alt="Selva Tropical">
+                            <span class="card-title gallery-label">Selva Tropical</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=80" alt="Río Atrato">
+                            <span class="card-title gallery-label">Río Atrato</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=500&q=80" alt="Bahía Solano">
+                            <span class="card-title gallery-label">Bahía Solano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&q=80" alt="Ensenada de Utría">
+                            <span class="card-title gallery-label">Ensenada de Utría</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&q=80" alt="Montañas Chocó">
+                            <span class="card-title gallery-label">Montañas del Chocó</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500&q=80" alt="Cultura Chocoana">
+                            <span class="card-title gallery-label">Cultura Chocoana</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=500&q=80" alt="Quibdó">
+                            <span class="card-title gallery-label">Ciudad de Quibdó</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- CONTACTO -->
+    <!-- ===================== -->
+    <section id="contacto" class="section-scroll">
+        <div class="container">
+            <div class="section-header center-align">
+                <h2 class="blue-text text-darken-1">Contáctanos</h2>
+                <p class="grey-text text-darken-1 flow-text">Planifica tu viaje al Chocó</p>
+                <div class="divider blue darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            </div>
+
+            <div class="row">
+                <div class="col s12 m5">
+                    <div class="card-panel">
+                        <h5 class="green-text text-darken-1"><i class="material-icons left">mail</i>Información</h5>
+                        <div class="divider" style="margin: 15px 0;"></div>
+                        <p><i class="material-icons left green-text">location_on</i>Quibdó, Chocó, Colombia</p>
+                        <p><i class="material-icons left blue-text">phone</i>+57 (2) 123-4567</p>
+                        <p><i class="material-icons left amber-text text-darken-2">email</i>info@chocoturismo.com</p>
+                        <p><i class="material-icons left green-text">schedule</i>Lun - Vie: 8:00 AM - 5:00 PM</p>
+                        <div class="divider" style="margin: 15px 0;"></div>
+                        <h6 class="white-text">Síguenos</h6>
+                        <div class="social-links">
+                            <a href="#" class="btn-floating blue darken-4 waves-effect waves-light tooltipped" data-position="bottom" data-tooltip="Facebook"><i class="material-icons">facebook</i></a>
+                            <a href="#" class="btn-floating light-blue darken-1 waves-effect waves-light tooltipped" data-position="bottom" data-tooltip="Twitter"><i class="material-icons">tag</i></a>
+                            <a href="#" class="btn-floating pink lighten-1 waves-effect waves-light tooltipped" data-position="bottom" data-tooltip="Instagram"><i class="material-icons">photo_camera</i></a>
+                            <a href="#" class="btn-floating red waves-effect waves-light tooltipped" data-position="bottom" data-tooltip="YouTube"><i class="material-icons">play_circle</i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m7">
+                    <div class="card-panel hoverable">
+                        <h5 class="blue-text text-darken-1"><i class="material-icons left">send</i>Envíanos un Mensaje</h5>
+                        <form id="contact-form">
+                            <div class="row" style="margin-bottom: 0;">
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix green-text">person</i>
+                                    <input id="nombre" type="text" class="validate" required>
+                                    <label for="nombre">Nombre Completo</label>
+                                </div>
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix blue-text">email</i>
+                                    <input id="email" type="email" class="validate" required>
+                                    <label for="email">Correo Electrónico</label>
+                                </div>
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix amber-text text-darken-2">subject</i>
+                                    <input id="asunto" type="text" class="validate" required>
+                                    <label for="asunto">Asunto</label>
+                                </div>
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix green-text">message</i>
+                                    <textarea id="mensaje" class="materialize-textarea" required></textarea>
+                                    <label for="mensaje">Mensaje</label>
+                                </div>
+                                <div class="col s12 center-align">
+                                    <button class="btn-large green darken-1 waves-effect waves-light" type="submit">
+                                        <i class="material-icons left">send</i>Enviar Mensaje
+                                    </button>
+                                    <button class="btn-large grey lighten-2 waves-effect waves-light black-text" type="reset" style="margin-left: 10px;">
+                                        <i class="material-icons left">clear</i>Limpiar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- FOOTER -->
+    <!-- ===================== -->
+    <footer class="page-footer green darken-2">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m4">
+                    <h5 class="white-text"><i class="material-icons left">terrain</i>Chocó Turismo</h5>
+                    <p class="grey-text text-lighten-4">Directorio Turístico Digital del Departamento del Chocó. Promoviendo la riqueza natural, cultural y turística de nuestra tierra.</p>
+                    <div class="social-links" style="margin-top: 15px;">
+                        <a href="#" class="btn-floating small blue darken-4 waves-effect waves-light"><i class="material-icons">facebook</i></a>
+                        <a href="#" class="btn-floating small light-blue darken-1 waves-effect waves-light"><i class="material-icons">tag</i></a>
+                        <a href="#" class="btn-floating small pink lighten-1 waves-effect waves-light"><i class="material-icons">photo_camera</i></a>
+                        <a href="#" class="btn-floating small red waves-effect waves-light"><i class="material-icons">play_circle</i></a>
+                    </div>
+                </div>
+                <div class="col s12 m2">
+                    <h5 class="white-text">Enlaces</h5>
+                    <ul>
+                        <li><a class="grey-text text-lighten-3" href="#hero">Inicio</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#destinos">Destinos</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#galeria">Galería</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#acerca">Acerca del Chocó</a></li>
+                    </ul>
+                </div>
+                <div class="col s12 m3">
+                    <h5 class="white-text">Destinos</h5>
+                    <ul>
+                        <li><a class="grey-text text-lighten-3" href="#">Nuquí</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#">Bahía Solano</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#">Ensenada de Utría</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#">Río Atrato</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#">Quibdó</a></li>
+                    </ul>
+                </div>
+                <div class="col s12 m3">
+                    <h5 class="white-text">Contacto</h5>
+                    <ul>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">location_on</i> Quibdó, Chocó</li>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">phone</i> +57 (2) 123-4567</li>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">email</i> info@chocoturismo.com</li>
+                        <li><i class="material-icons tiny grey-text text-lighten-3">schedule</i> Lun-Vie: 8AM - 5PM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright green darken-3">
+            <div class="container">
+                &copy; 2026 Directorio Turístico Digital del Chocó. Todos los derechos reservados.
+                <a class="grey-text text-lighten-4 right" href="#">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Volver Arriba -->
+    <div class="fixed-action-btn" id="scroll-top-btn" style="display: none;">
+        <a class="btn-floating btn-large green darken-1 waves-effect waves-light tooltipped" data-position="left" data-tooltip="Volver arriba">
+            <i class="large material-icons">keyboard_arrow_up</i>
+        </a>
+    </div>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h4 class="green-text text-darken-1 center-align"><i class="material-icons large">person</i></h4>
+            <h4 class="center-align">Iniciar Sesión</h4>
+            <div class="divider" style="margin: 20px 0;"></div>
+            <form id="login-form">
+                <div class="input-field">
+                    <i class="material-icons prefix green-text">email</i>
+                    <input id="login-email" type="email" class="validate" required>
+                    <label for="login-email">Correo Electrónico</label>
+                </div>
+                <div class="input-field">
+                    <i class="material-icons prefix blue-text">lock</i>
+                    <input id="login-password" type="password" class="validate" required>
+                    <label for="login-password">Contraseña</label>
+                </div>
+                <div class="center-align" style="margin-top: 20px;">
+                    <button class="btn-large green darken-1 waves-effect waves-light" type="submit">
+                        <i class="material-icons left">login</i>Iniciar Sesión
+                    </button>
+                </div>
+                <p class="center-align" style="margin-top: 15px;">
+                    <a href="#" class="blue-text">¿Olvidaste tu contraseña?</a>
+                </p>
+                <p class="center-align">
+                    ¿No tienes cuenta? <a href="#registro-modal" class="modal-trigger green-text text-darken-1">Regístrate aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Registro -->
+    <div id="registro-modal" class="modal">
+        <div class="modal-content">
+            <h4 class="blue-text text-darken-1 center-align"><i class="material-icons large">person_add</i></h4>
+            <h4 class="center-align">Crear Cuenta</h4>
+            <div class="divider" style="margin: 20px 0;"></div>
+            <form id="registro-form">
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="input-field col s12 m6">
+                        <i class="material-icons prefix green-text">person</i>
+                        <input id="reg-nombre" type="text" class="validate" required>
+                        <label for="reg-nombre">Nombre</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <i class="material-icons prefix green-text">person</i>
+                        <input id="reg-apellido" type="text" class="validate" required>
+                        <label for="reg-apellido">Apellido</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix blue-text">email</i>
+                        <input id="reg-email" type="email" class="validate" required>
+                        <label for="reg-email">Correo Electrónico</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <i class="material-icons prefix amber-text text-darken-2">lock</i>
+                        <input id="reg-password" type="password" class="validate" required>
+                        <label for="reg-password">Contraseña</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <i class="material-icons prefix amber-text text-darken-2">lock</i>
+                        <input id="reg-password2" type="password" class="validate" required>
+                        <label for="reg-password2">Confirmar Contraseña</label>
+                    </div>
+                    <div class="col s12 center-align" style="margin-top: 20px;">
+                        <button class="btn-large blue darken-1 waves-effect waves-light" type="submit">
+                            <i class="material-icons left">person_add</i>Crear Cuenta
+                        </button>
+                    </div>
+                    <p class="col s12 center-align" style="margin-top: 15px;">
+                        ¿Ya tienes cuenta? <a href="#login-modal" class="modal-trigger green-text text-darken-1">Inicia sesión</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuquí -->
+    <div id="nuqui-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="green-text text-darken-1">Nuquí</h4>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Nuquí" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Nuquí, Chocó</span>
+                <span class="chip blue lighten-2 white-text"><i class="material-icons tiny">beach_access</i>Playa</span>
+            </div>
+            <p>Nuquí es un municipio ubicado en la costa Pacífica del Chocó, conocido por sus playas vírgenes, aguas termales y la espectacular oportunidad de avistamiento de ballenas jorobadas entre julio y octubre.</p>
+            <p><strong>Mejor época para visitar:</strong> Julio a octubre (ballenas). Todo el año (surf y playa).</p>
+            <div class="chip green lighten-2 white-text"><i class="material-icons tiny">hotel</i>Alojamiento</div>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">restaurant</i>Gastronomía</div>
+            <div class="chip amber lighten-2 black-text"><i class="material-icons tiny">flight</i>Acceso por avión</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <!-- Modal Bahía Solano -->
+    <div id="bahia-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="blue-text text-darken-1">Bahía Solano</h4>
+            <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=800&q=80" alt="Bahía Solano" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Bahía Solano, Chocó</span>
+                <span class="chip blue lighten-2 white-text"><i class="material-icons tiny">surfing</i>Aventura</span>
+            </div>
+            <p>Destino de pesca deportiva de clase mundial. Buceo, snorkel y avistamiento de fauna marina en aguas cristalinas del Pacífico colombiano.</p>
+            <p><strong>Mejor época para visitar:</strong> Todo el año. Pesca deportiva de diciembre a abril.</p>
+            <div class="chip green lighten-2 white-text"><i class="material-icons tiny">hotel</i>Eco-lodges</div>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">scuba_diving</i>Buceo</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <!-- Modal Ensenada de Utría -->
+    <div id="utría-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="green-text text-darken-1">Ensenada de Utría</h4>
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Ensenada de Utría" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Nuquí, Chocó</span>
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">nature</i>Naturaleza</span>
+            </div>
+            <p>Parque Nacional Natural y santuario de ballenas y delfines. Aguas cristalinas rodeadas de manglar y selva tropical, uno de los destinos ecológicos más espectaculares del Pacífico.</p>
+            <p><strong>Mejor época para visitar:</strong> Julio a octubre (ballenas). Todo el año (ecoturismo).</p>
+            <div class="chip green lighten-2 white-text"><i class="material-icons tiny">nature</i>Parque Nacional</div>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">water</i>Aguas termales</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <!-- Modal Río Atrato -->
+    <div id="atrato-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="blue-text text-darken-1">Río Atrato</h4>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80" alt="Río Atrato" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Quibdó, Chocó</span>
+                <span class="chip blue lighten-2 white-text"><i class="material-icons tiny">water</i>Río</span>
+            </div>
+            <p>La arteria fluvial del Chocó y uno de los ríos más caudalosos de América. Navegación por paisajes de selva tropical y comunidades afrocolombianas.</p>
+            <p><strong>Mejor época para visitar:</strong> Todo el año. Crecidas de abril a noviembre.</p>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">directions_boat</i>Navegación</div>
+            <div class="chip amber lighten-2 black-text"><i class="material-icons tiny">groups</i>Cultura afrocolombiana</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <!-- Modal Selva del Chocó -->
+    <div id="selva-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="green-text text-darken-1">Selva del Chocó</h4>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" alt="Selva del Chocó" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Istmina, Chocó</span>
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">forest</i>Selva</span>
+            </div>
+            <p>Una de las regiones más biodiversas del planeta. Miles de especies de aves, mamíferos, anfibios e insectos endémicos del bosque tropical chocoano.</p>
+            <p><strong>Mejor época para visitar:</strong> Todo el año. Lluvias constantes.</p>
+            <div class="chip green lighten-2 white-text"><i class="material-icons tiny">forest</i>Biodiversidad</div>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">binoculars</i>Avistamiento de aves</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <!-- Modal Quibdó -->
+    <div id="quibdo-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 class="amber-text text-darken-2">Quibdó</h4>
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80" alt="Quibdó" class="responsive-img modal-img">
+            <div class="modal-meta">
+                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>Quibdó, Chocó</span>
+                <span class="chip amber lighten-2 black-text"><i class="material-icons tiny">museum</i>Cultura</span>
+            </div>
+            <p>Capital del Chocó y epicentro de la cultura afrocolombiana. La Catedral de San Francisco, su gastronomía y los ritmos de cumbia y currulao son imperdibles.</p>
+            <p><strong>Mejor época para visitar:</strong> Todo el año. Festival Petronio Álvarez en agosto.</p>
+            <div class="chip amber lighten-2 black-text"><i class="material-icons tiny">museum</i>Patrimonio cultural</div>
+            <div class="chip green lighten-2 white-text"><i class="material-icons tiny">restaurant</i>Gastronomía</div>
+            <div class="chip blue lighten-2 white-text"><i class="material-icons tiny">music_note</i>Música y danza</div>
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="modal-close waves-effect waves-green btn green darken-1"><i class="material-icons left">close</i>Cerrar</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

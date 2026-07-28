@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% block title %}Mi Panel - Chocó Turismo{% endblock %}
+
+{% block content %}
+<section class="panel-section">
+    <div class="container">
+
+        <!-- Welcome Banner -->
+        <div class="row">
+            <div class="col s12">
+                <div class="card-panel green darken-2 white-text welcome-banner">
+                    <div class="row valign-wrapper" style="margin-bottom: 0;">
+                        <div class="col s8">
+                            <h4 style="margin: 0;"><i class="material-icons left">waving_hand</i>¡Hola, {{ session.nombre }}!</h4>
+                            <p class="white-text" style="opacity:0.9; margin-top:5px;">Explora los destinos turísticos del Chocó, guarda favoritos y gestiona tu perfil.</p>
+                        </div>
+                        <div class="col s4 right-align">
+                            <i class="material-icons panel-avatar">account_circle</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="row">
+            <div class="col s12">
+                <ul class="tabs tabs-fixed-width z-depth-1 panel-tabs">
+                    <li class="tab"><a href="#tab-destinos" class="active"><i class="material-icons left">explore</i>Destinos</a></li>
+                    <li class="tab"><a href="#tab-favoritos"><i class="material-icons left">favorite</i>Favoritos</a></li>
+                    <li class="tab"><a href="#tab-galeria"><i class="material-icons left">photo_library</i>Galería</a></li>
+                    <li class="tab"><a href="#tab-perfil"><i class="material-icons left">person</i>Mi Perfil</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- TAB: DESTINOS -->
+        <!-- ============================== -->
+        <div id="tab-destinos" class="tab-content">
+
+            <!-- Search Bar -->
+            <div class="row" style="margin-top:10px;">
+                <div class="col s12">
+                    <div class="card-panel search-panel">
+                        <div class="row valign-wrapper" style="margin-bottom:0;">
+                            <div class="col s12 m6 input-field" style="margin:0;">
+                                <i class="material-icons prefix green-text">search</i>
+                                <input id="search-input" type="text" placeholder="Buscar destinos...">
+                            </div>
+                            <div class="col s12 m3 input-field" style="margin:0;">
+                                <select id="filter-municipio">
+                                    <option value="">Todos los municipios</option>
+                                    {% for m in municipios %}
+                                    <option value="{{ m }}">{{ m }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label>Municipio</label>
+                            </div>
+                            <div class="col s12 m3 input-field" style="margin:0;">
+                                <select id="filter-categoria">
+                                    <option value="">Todas las categorías</option>
+                                    {% for c in categorias %}
+                                    <option value="{{ c }}">{{ c }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label>Categoría</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results count -->
+            <p id="results-count" class="grey-text" style="margin-bottom:15px; font-size:0.9rem;">
+                Mostrando <strong id="count-num">{{ destinos|length }}</strong> destinos
+            </p>
+
+            <!-- Destination Cards Grid -->
+            <div class="row" id="destinos-grid">
+                {% for d in destinos %}
+                <div class="col s12 m6 l4 dest-card"
+                     data-id="{{ d.id }}"
+                     data-nombre="{{ d.nombre|lower }}"
+                     data-municipio="{{ d.municipio }}"
+                     data-categoria="{{ d.categoria }}">
+                    <div class="card hoverable dest-item">
+                        <div class="card-image">
+                            <img src="{{ d.imagen }}" alt="{{ d.nombre }}" loading="lazy">
+                            <span class="card-title text-shadow">{{ d.nombre }}</span>
+                            <button class="btn-floating halfway-fab waves-effect waves-light fav-btn {{ 'red' if d.id in favoritos else 'grey' }} lighten-1"
+                                    data-id="{{ d.id }}" title="Guardar favorito">
+                                <i class="material-icons">{{ 'favorite' if d.id in favoritos else 'favorite_border' }}</i>
+                            </button>
+                        </div>
+                        <div class="card-content">
+                            <div class="dest-meta">
+                                <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>{{ d.municipio }}</span>
+                                <span class="chip blue lighten-2 white-text"><i class="material-icons tiny">label</i>{{ d.categoria }}</span>
+                            </div>
+                            <p class="grey-text text-darken-1 dest-short">{{ d.descripcion_corta }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="#modal-dest-{{ d.id }}" class="green-text text-darken-1 modal-trigger">
+                                Ver Más <i class="material-icons tiny right">arrow_forward</i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- No results message -->
+            <div id="no-results" class="center-align" style="display:none; padding:40px 0;">
+                <i class="material-icons large grey-text">search_off</i>
+                <h5 class="grey-text">No se encontraron destinos</h5>
+                <p class="grey-text text-lighten-1">Intenta con otros filtros de búsqueda</p>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- TAB: FAVORITOS -->
+        <!-- ============================== -->
+        <div id="tab-favoritos" class="tab-content">
+            <div id="favoritos-container">
+                <p id="no-fav-msg" class="center-align grey-text" style="padding:50px 0; display:none;">
+                    <i class="material-icons large">favorite_border</i><br>
+                    No tienes destinos favoritos aún.<br>
+                    <small>Haz clic en el corazón de cualquier destino para guardarlo.</small>
+                </p>
+                <div class="row" id="favoritos-grid"></div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- TAB: GALERÍA -->
+        <!-- ============================== -->
+        <div id="tab-galeria" class="tab-content">
+            <div class="row gallery-grid">
+                {% for d in destinos %}
+                <div class="col s6 m4 l3 gallery-item">
+                    <div class="card hoverable">
+                        <div class="card-image">
+                            <img src="{{ d.imagen }}" alt="{{ d.nombre }}" loading="lazy"
+                                 class="gallery-img" data-full="{{ d.imagen_grande }}"
+                                 data-caption="{{ d.nombre }} - {{ d.municipio }}">
+                            <span class="card-title gallery-label">{{ d.nombre }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- TAB: PERFIL -->
+        <!-- ============================== -->
+        <div id="tab-perfil" class="tab-content">
+            <div class="row" style="margin-top:15px;">
+                <!-- Profile Info -->
+                <div class="col s12 m4">
+                    <div class="card hoverable">
+                        <div class="card-content center-align">
+                            <i class="material-icons large green-text">account_circle</i>
+                            <h5 class="green-text text-darken-1">{{ session.nombre }} {{ session.apellido }}</h5>
+                            <p class="grey-text">{{ session.email }}</p>
+                            <span class="badge green white-text">
+                                <i class="material-icons tiny">badge</i>{{ session.rol | capitalize }}
+                            </span>
+                            <div class="divider" style="margin:15px 0;"></div>
+                            {% if session.telefono %}
+                            <p><i class="material-icons tiny green-text">phone</i> {{ session.telefono }}</p>
+                            {% endif %}
+                            {% if session.bio %}
+                            <p class="grey-text text-darken-1">{{ session.bio }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Form -->
+                <div class="col s12 m8">
+                    <div class="card hoverable">
+                        <div class="card-content">
+                            <span class="card-title green-text text-darken-1"><i class="material-icons left">edit</i>Editar Perfil</span>
+                            <form id="perfil-form" method="POST" action="{{ url_for('main.perfil') }}">
+                                <div class="row" style="margin-bottom:0;">
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix green-text">person</i>
+                                        <input id="p-nombre" name="nombre" type="text" value="{{ session.nombre }}" required>
+                                        <label for="p-nombre" class="active">Nombre</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix green-text">person</i>
+                                        <input id="p-apellido" name="apellido" type="text" value="{{ session.apellido }}" required>
+                                        <label for="p-apellido" class="active">Apellido</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix blue-text">email</i>
+                                        <input id="p-email" name="email" type="email" value="{{ session.email }}" required>
+                                        <label for="p-email" class="active">Correo Electrónico</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix amber-text text-darken-2">phone</i>
+                                        <input id="p-telefono" name="telefono" type="tel" value="{{ session.telefono }}">
+                                        <label for="p-telefono" class="{% if session.telefono %}active{% endif %}">Teléfono (opcional)</label>
+                                    </div>
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix green-text">info</i>
+                                        <textarea id="p-bio" name="bio" class="materialize-textarea">{{ session.bio }}</textarea>
+                                        <label for="p-bio" class="{% if session.bio %}active{% endif %}">Biografía (opcional)</label>
+                                    </div>
+                                </div>
+
+                                <div class="divider" style="margin:15px 0;"></div>
+                                <h6 class="grey-text text-darken-2"><i class="material-icons tiny">lock</i> Cambiar contraseña (opcional)</h6>
+
+                                <div class="row" style="margin-bottom:0;">
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix grey-text">lock</i>
+                                        <input id="p-current-pw" name="current_password" type="password">
+                                        <label for="p-current-pw">Contraseña Actual</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix grey-text">lock</i>
+                                        <input id="p-new-pw" name="new_password" type="password">
+                                        <label for="p-new-pw">Nueva Contraseña</label>
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix grey-text">lock</i>
+                                        <input id="p-new-pw2" name="new_password2" type="password">
+                                        <label for="p-new-pw2">Confirmar Nueva Contraseña</label>
+                                    </div>
+                                </div>
+
+                                <div class="center-align" style="margin-top:20px;">
+                                    <button class="btn-large green darken-1 waves-effect waves-light" type="submit">
+                                        <i class="material-icons left">save</i>Guardar Cambios
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============================== -->
+<!-- MODALS: Detalle Destinos -->
+<!-- ============================== -->
+{% for d in destinos %}
+<div id="modal-dest-{{ d.id }}" class="modal modal-fixed-footer dest-modal">
+    <div class="modal-content">
+        <h4 class="green-text text-darken-1">{{ d.nombre }}</h4>
+        <img src="{{ d.imagen_grande }}" alt="{{ d.nombre }}" class="responsive-img modal-dest-img">
+        <div class="modal-meta" style="margin:10px 0;">
+            <span class="chip green lighten-2 white-text"><i class="material-icons tiny">place</i>{{ d.municipio }}, Chocó</span>
+            <span class="chip blue lighten-2 white-text"><i class="material-icons tiny">label</i>{{ d.categoria }}</span>
+            <button class="btn-floating small waves-effect waves-light fav-btn-modal {{ 'red' if d.id in favoritos else 'grey' }} lighten-1"
+                    data-id="{{ d.id }}" style="vertical-align:middle; margin-left:5px;">
+                <i class="material-icons">{{ 'favorite' if d.id in favoritos else 'favorite_border' }}</i>
+            </button>
+        </div>
+        <p class="grey-text text-darken-2 modal-desc">{{ d.descripcion }}</p>
+        <p><strong><i class="material-icons tiny amber-text text-darken-2">schedule</i> Mejor época:</strong> {{ d.mejor_epoca }}</p>
+        <div style="margin:10px 0;">
+            <strong>Actividades:</strong><br>
+            {% for act in d.actividades %}
+            <span class="chip green lighten-3 green-text text-darken-2">{{ act }}</span>
+            {% endfor %}
+        </div>
+        <div style="margin:10px 0;">
+            <strong>Cómo llegar:</strong><br>
+            {% for acc in d.accesos %}
+            <span class="chip blue lighten-3 blue-text text-darken-2"><i class="material-icons tiny">directions</i>{{ acc }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a href="#!" class="modal-close waves-effect waves-green btn green darken-1">
+            <i class="material-icons left">close</i>Cerrar
+        </a>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="modal lightbox-modal">
+    <div class="modal-content" style="padding:0; background:#000; text-align:center;">
+        <img id="lightbox-img" src="" alt="" class="responsive-img" style="max-height:85vh; margin:auto;">
+        <p id="lightbox-caption" class="white-text" style="padding:10px;"></p>
+    </div>
+</div>
+
+<!-- Datos de favoritos para JS -->
+<script id="favoritos-data" type="application/json">{{ favoritos | tojson }}</script>
+
+{% endblock %}

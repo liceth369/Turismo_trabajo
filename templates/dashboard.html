@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Chocó Turismo{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="row">
+            <div class="col s12">
+                <div class="card-panel green darken-2 white-text welcome-banner">
+                    <div class="row valign-wrapper" style="margin-bottom: 0;">
+                        <div class="col s8">
+                            <h4 style="margin: 0;"><i class="material-icons left">waving_hand</i>¡Hola, {{ session.nombre }}!</h4>
+                            <p class="white-text" style="opacity: 0.9; margin-top: 5px;">Bienvenido(a) al Directorio Turístico del Chocó. Explora nuestros destinos.</p>
+                        </div>
+                        <div class="col s4 right-align">
+                            <i class="material-icons" style="font-size: 4rem; opacity: 0.4;">person</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Info Card -->
+        <div class="row">
+            <div class="col s12 m4">
+                <div class="card hoverable">
+                    <div class="card-content center-align">
+                        <i class="material-icons large green-text">account_circle</i>
+                        <h5 class="green-text text-darken-1">Mi Perfil</h5>
+                        <div class="divider" style="margin: 15px 0;"></div>
+                        <p><strong>Nombre:</strong> {{ session.nombre }} {{ session.apellido }}</p>
+                        <p><strong>Correo:</strong> {{ session.email }}</p>
+                        <p>
+                            <strong>Rol:</strong>
+                            <span class="chip green lighten-2 white-text">
+                                <i class="material-icons tiny">badge</i>{{ session.rol | capitalize }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="col s12 m8">
+                <div class="row">
+                    <div class="col s12 m4">
+                        <div class="card-panel center-align hoverable stat-mini green lighten-1 white-text">
+                            <i class="material-icons medium">explore</i>
+                            <h4>47+</h4>
+                            <p>Destinos</p>
+                        </div>
+                    </div>
+                    <div class="col s12 m4">
+                        <div class="card-panel center-align hoverable stat-mini blue lighten-1 white-text">
+                            <i class="material-icons medium">location_city</i>
+                            <h4>30</h4>
+                            <p>Municipios</p>
+                        </div>
+                    </div>
+                    <div class="col s12 m4">
+                        <div class="card-panel center-align hoverable stat-mini amber lighten-1 black-text">
+                            <i class="material-icons medium">groups</i>
+                            <h4>{{ total_usuarios }}+</h4>
+                            <p>Usuarios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Destinations -->
+                <div class="card hoverable">
+                    <div class="card-content">
+                        <span class="card-title green-text text-darken-1"><i class="material-icons left">star</i>Destinos Populares</span>
+                        <ul class="collection">
+                            <li class="collection-item avatar">
+                                <i class="material-icons circle green">beach_access</i>
+                                <span class="title">Nuquí</span>
+                                <p class="grey-text">Playas vírgenes y ballenas</p>
+                            </li>
+                            <li class="collection-item avatar">
+                                <i class="material-icons circle blue">surfing</i>
+                                <span class="title">Bahía Solano</span>
+                                <p class="grey-text">Pesca deportiva de clase mundial</p>
+                            </li>
+                            <li class="collection-item avatar">
+                                <i class="material-icons circle green">nature</i>
+                                <span class="title">Ensenada de Utría</span>
+                                <p class="grey-text">Santuario de ballenas</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

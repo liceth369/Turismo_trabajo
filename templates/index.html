@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}Chocó Turismo - Inicio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="auth-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content center-align">
+        <i class="material-icons hero-icon">terrain</i>
+        <h1 class="white-text text-shadow">Directorio Turístico del Chocó</h1>
+        <h5 class="white-text text-shadow-light">El paraíso natural y cultural de Colombia te espera</h5>
+        <div class="hero-buttons">
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                    <a href="{{ url_for('admin.admin_panel') }}" class="btn-large green darken-1 waves-effect waves-light">
+                        <i class="material-icons left">admin_panel_settings</i>Panel Admin
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('main.panel') }}" class="btn-large green darken-1 waves-effect waves-light">
+                        <i class="material-icons left">explore</i>Explorar Destinos
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn-large green darken-1 waves-effect waves-light">
+                    <i class="material-icons left">login</i>Iniciar Sesión
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="btn-large amber darken-2 waves-effect waves-light black-text" style="margin-left: 15px;">
+                    <i class="material-icons left">person_add</i>Registrarse
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Chocó -->
+<section class="section-scroll" style="padding: 50px 0;">
+    <div class="container">
+        <div class="section-header center-align">
+            <h2 class="green-text text-darken-1">¿Por Qué Visitar el Chocó?</h2>
+            <div class="divider green darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            <p class="grey-text" style="max-width:600px;margin:10px auto;">Una tierra de biodiversidad, cultura y aventura en el Pacífico colombiano</p>
+        </div>
+        <div class="row">
+            <div class="col s12 m6 l3 fade-in fade-in-delay-1">
+                <div class="card-panel center-align hoverable why-card">
+                    <div class="why-icon-wrapper green lighten-1"><i class="material-icons large white-text">forest</i></div>
+                    <h5 class="green-text text-darken-1">Naturaleza</h5>
+                    <p class="grey-text text-darken-2">Selva tropical, ríos caudalosos y playas vírgenes del Pacífico.</p>
+                </div>
+            </div>
+            <div class="col s12 m6 l3 fade-in fade-in-delay-2">
+                <div class="card-panel center-align hoverable why-card">
+                    <div class="why-icon-wrapper blue lighten-1"><i class="material-icons large white-text">people</i></div>
+                    <h5 class="blue-text text-darken-1">Cultura</h5>
+                    <p class="grey-text text-darken-2">Tradiciones ancestrales, música y saberes del bosque tropical.</p>
+                </div>
+            </div>
+            <div class="col s12 m6 l3 fade-in fade-in-delay-3">
+                <div class="card-panel center-align hoverable why-card">
+                    <div class="why-icon-wrapper amber lighten-1"><i class="material-icons large white-text">restaurant</i></div>
+                    <h5 class="amber-text text-darken-2">Gastronomía</h5>
+                    <p class="grey-text text-darken-2">Encocados, pescados frescos y la cocina más auténtica de Colombia.</p>
+                </div>
+            </div>
+            <div class="col s12 m6 l3 fade-in fade-in-delay-4">
+                <div class="card-panel center-align hoverable why-card">
+                    <div class="why-icon-wrapper red lighten-1"><i class="material-icons large white-text">hiking</i></div>
+                    <h5 class="red-text text-darken-1">Aventura</h5>
+                    <p class="grey-text text-darken-2">Surf, buceo, trekking y avistamiento de ballenas jorobadas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Destinations -->
+{% if destinos %}
+<section class="section-scroll featured-section" style="padding: 50px 0; background: white;">
+    <div class="container">
+        <div class="section-header center-align">
+            <h2 class="green-text text-darken-1">Destinos Destacados</h2>
+            <div class="divider green darken-1" style="width: 80px; height: 4px; margin: 15px auto;"></div>
+            <p class="grey-text" style="max-width:600px;margin:10px auto;">Explora los lugares más increíbles del departamento del Chocó</p>
+        </div>
+        <div class="row">
+            {% for d in destinos[:3] %}
+            <div class="col s12 m6 l4 fade-in fade-in-delay-{{ loop.index }}">
+                <div class="card hoverable dest-item" style="border-radius:14px;overflow:hidden;">
+                    <div class="card-image">
+                        <img src="{{ d.imagen }}" alt="{{ d.nombre }}" loading="lazy" style="height:220px;object-fit:cover;">
+                        <span class="card-title text-shadow" style="font-weight:600;">{{ d.nombre }}</span>
+                    </div>
+                    <div class="card-content">
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+                            <span class="chip green lighten-2 white-text" style="font-size:0.72rem;padding:0 8px;height:24px;line-height:24px;">
+                                <i class="material-icons tiny">place</i>{{ d.municipio }}
+                            </span>
+                            <span class="chip blue lighten-2 white-text" style="font-size:0.72rem;padding:0 8px;height:24px;line-height:24px;">
+                                <i class="material-icons tiny">label</i>{{ d.categoria }}
+                            </span>
+                        </div>
+                        <p class="grey-text text-darken-1" style="font-size:0.88rem;line-height:1.5;">{{ d.descripcion_corta }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="center-align" style="margin-top:25px;">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('main.panel') }}" class="btn-large green darken-1 waves-effect">
+                    <i class="material-icons left">explore</i>Ver Todos los Destinos
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn-large green darken-1 waves-effect">
+                    <i class="material-icons left">login</i>Inicia Sesión para Explorar
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Stats -->
+<section class="section-scroll" style="padding: 50px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m4 center-align fade-in fade-in-delay-1">
+                <i class="material-icons medium green-text">place</i>
+                <h3 class="green-text text-darken-1" style="font-weight:700;">{{ destinos|length if destinos else 5 }}+</h3>
+                <p class="grey-text text-darken-2" style="font-size:0.95rem;">Destinos Turísticos</p>
+            </div>
+            <div class="col s12 m4 center-align fade-in fade-in-delay-2">
+                <i class="material-icons medium blue-text">forest</i>
+                <h3 class="blue-text text-darken-1" style="font-weight:700;">82%</h3>
+                <p class="grey-text text-darken-2" style="font-size:0.95rem;">Área Protegida</p>
+            </div>
+            <div class="col s12 m4 center-align fade-in fade-in-delay-3">
+                <i class="material-icons medium amber-text text-darken-2">people</i>
+                <h3 class="amber-text text-darken-2" style="font-weight:700;">490K+</h3>
+                <p class="grey-text text-darken-2" style="font-size:0.95rem;">Habitantes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="green darken-2" style="padding: 50px 0;">
+    <div class="container center-align">
+        <h3 class="white-text" style="font-weight:700;">¿Listo para Descubrir el Chocó?</h3>
+        <p class="white-text" style="opacity:0.9;margin:10px 0 25px;font-size:1.05rem;">
+            Únete a nuestra comunidad y explora los secretos mejor guardados del Pacífico colombiano.
+        </p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('auth.register') }}" class="btn-large amber darken-2 black-text waves-effect" style="margin-right:10px;">
+                <i class="material-icons left">person_add</i>Crear Cuenta Gratis
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn-large white green-text text-darken-2 waves-effect">
+                <i class="material-icons left">login</i>Iniciar Sesión
+            </a>
+        {% else %}
+            <a href="{{ url_for('main.panel') if not current_user.is_admin else url_for('admin.admin_panel') }}" class="btn-large white green-text text-darken-2 waves-effect">
+                <i class="material-icons left">explore</i>Ir a Mi Panel
+            </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

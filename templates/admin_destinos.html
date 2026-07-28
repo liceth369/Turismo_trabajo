@@ -1,0 +1,87 @@
+{% extends "admin_base.html" %}
+{% block title %}Destinos - Admin{% endblock %}
+{% block page_title %}Destinos{% endblock %}
+
+{% block admin_content %}
+<div class="row" style="margin-bottom:0">
+    <div class="col s12" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <p class="grey-text" style="margin:0">{{ destinos|length }} destino(s) registrado(s)</p>
+        <a href="{{ url_for('admin.destino_nuevo') }}" class="btn green darken-2 waves-effect">
+            <i class="material-icons left">add</i>Agregar Destino
+        </a>
+    </div>
+</div>
+
+<div class="card z-depth-1">
+    <div class="card-content" style="padding:0;">
+        <table class="admin-table striped highlight">
+            <thead>
+                <tr>
+                    <th style="width:60px">ID</th>
+                    <th style="width:80px">Imagen</th>
+                    <th>Nombre</th>
+                    <th>Municipio</th>
+                    <th>Categoría</th>
+                    <th class="center" style="width:80px">Estado</th>
+                    <th class="center" style="width:140px">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in destinos %}
+                <tr>
+                    <td><span class="grey-text">{{ d.id }}</span></td>
+                    <td>
+                        {% if d.imagen_url %}
+                            <img src="{{ d.imagen_url }}" alt="{{ d.nombre }}" class="admin-thumb">
+                        {% else %}
+                            <div class="admin-thumb-placeholder"><i class="material-icons">image</i></div>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ d.nombre }}</strong></td>
+                    <td><span class="grey-text text-darken-1">{{ d.municipio }}</span></td>
+                    <td><span class="chip-small chip
+                        {% if d.categoria == 'Naturaleza' %}green lighten-4 green-text text-darken-2
+                        {% elif d.categoria == 'Río' %}blue lighten-4 blue-text text-darken-2
+                        {% elif d.categoria == 'Cultura' %}amber lighten-3 amber-text text-darken-3
+                        {% elif d.categoria == 'Playa' %}cyan lighten-4 cyan-text text-darken-2
+                        {% elif d.categoria == 'Aventura' %}deep-orange lighten-4 deep-orange-text text-darken-2
+                        {% elif d.categoria == 'Montaña' %}brown lighten-4 brown-text text-darken-2
+                        {% else %}grey lighten-3 grey-text text-darken-2
+                        {% endif %}">{{ d.categoria }}</span></td>
+                    <td class="center">
+                        {% if d.activo %}
+                            <span class="badge green lighten-2 green-text text-darken-3">Activo</span>
+                        {% else %}
+                            <span class="badge grey lighten-2 grey-text text-darken-1">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td class="center">
+                        <a href="{{ url_for('admin.destino_editar', dest_id=d.id) }}" class="btn-small blue waves-effect tooltipped" data-tooltip="Editar" style="margin-right:4px;">
+                            <i class="material-icons">edit</i>
+                        </a>
+                        <form action="{{ url_for('admin.destino_toggle', dest_id=d.id) }}" method="POST" style="display:inline">
+                            <button type="submit" class="btn-small amber darken-1 waves-effect tooltipped" data-tooltip="{{ 'Desactivar' if d.activo else 'Activar' }}" style="margin-right:4px;">
+                                <i class="material-icons">{{ 'visibility' if d.activo else 'visibility_off' }}</i>
+                            </button>
+                        </form>
+                        <button class="btn-small red darken-1 waves-effect tooltipped delete-trigger" data-tooltip="Eliminar"
+                            data-url="{{ url_for('admin.destino_eliminar', dest_id=d.id) }}"
+                            data-name="{{ d.nombre }}" data-type="destino">
+                            <i class="material-icons">delete</i>
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not destinos %}
+                <tr>
+                    <td colspan="7" class="center-align grey-text" style="padding:40px;">
+                        <i class="material-icons" style="font-size:3rem;display:block;margin-bottom:10px;">place</i>
+                        No hay destinos registrados. <a href="{{ url_for('admin.destino_nuevo') }}">Crear el primero</a>.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

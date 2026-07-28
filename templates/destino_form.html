@@ -1,0 +1,173 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'Editar' if mode == 'editar' else 'Nuevo' }} Destino - Admin{% endblock %}
+{% block page_title %}{{ 'Editar Destino' if mode == 'editar' else 'Nuevo Destino' }}{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col s12 m10 l8">
+        <div class="card z-depth-1">
+            <div class="card-content">
+                <span class="card-title" style="font-size:1.1rem;font-weight:600;">
+                    <i class="material-icons left green-text">{{ 'edit' if mode == 'editar' else 'add_circle' }}</i>
+                    {{ 'Editar información del destino' if mode == 'editar' else 'Completa los datos del nuevo destino' }}
+                </span>
+
+                <form method="POST" style="margin-top:20px;">
+                    <!-- Row 1: Nombre + Municipio -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">place</i>
+                            <input id="nombre" name="nombre" type="text" class="validate" required value="{{ d.nombre }}">
+                            <label for="nombre" class="{{ 'active' if d.nombre }}">Nombre del destino *</label>
+                        </div>
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">location_city</i>
+                            <input id="municipio" name="municipio" type="text" class="validate" required value="{{ d.municipio }}">
+                            <label for="municipio" class="{{ 'active' if d.municipio }}">Municipio *</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Categoría + Imagen -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">category</i>
+                            <select id="categoria" name="categoria" required>
+                                <option value="" disabled {{ 'selected' if not d.categoria }}>Selecciona categoría</option>
+                                {% for cat in ['Playa','Aventura','Naturaleza','Río','Cultura','Artesanía','Gastronomía','Montaña'] %}
+                                    <option value="{{ cat }}" {{ 'selected' if d.categoria == cat }}>{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                            <label>Categoría *</label>
+                        </div>
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">image</i>
+                            <input id="imagen_url" name="imagen_url" type="url" class="validate" value="{{ d.imagen_url if d.imagen_url else '' }}">
+                            <label for="imagen_url" class="{{ 'active' if d.imagen_url }}">URL de imagen (opcional)</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Descripción corta -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">short_text</i>
+                            <textarea id="descripcion_corta" name="descripcion_corta" class="materialize-textarea" data-length="150">{{ d.descripcion_corta }}</textarea>
+                            <label for="descripcion_corta" class="{{ 'active' if d.descripcion_corta }}">Descripción corta (máx. 150 caracteres)</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Descripción completa -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">description</i>
+                            <textarea id="descripcion" name="descripcion" class="materialize-textarea" style="min-height:120px;">{{ d.descripcion }}</textarea>
+                            <label for="descripcion" class="{{ 'active' if d.descripcion }}">Descripción completa</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Actividades + Mejor época -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">hiking</i>
+                            <input id="actividades" name="actividades" type="text" class="validate" value="{{ d.actividades }}">
+                            <label for="actividades" class="{{ 'active' if d.actividades }}">Actividades (separadas por coma)</label>
+                        </div>
+                        <div class="input-field col s12 m6">
+                            <i class="material-icons prefix">calendar_today</i>
+                            <input id="mejor_epoca" name="mejor_epoca" type="text" class="validate" value="{{ d.mejor_epoca }}">
+                            <label for="mejor_epoca" class="{{ 'active' if d.mejor_epoca }}">Mejor época para visitar</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 6: Accesos -->
+                    <div class="row" style="margin-bottom:5px;">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">directions</i>
+                            <input id="accesos" name="accesos" type="text" class="validate" value="{{ d.accesos }}">
+                            <label for="accesos" class="{{ 'active' if d.accesos }}">Cómo llegar</label>
+                        </div>
+                    </div>
+
+                    {% if mode == 'editar' %}
+                    <!-- Row 7: Estado -->
+                    <div class="row" style="margin-bottom:10px;">
+                        <div class="col s12">
+                            <label>
+                                <input type="checkbox" name="activo" class="filled-in" {{ 'checked' if d.activo else '' }}>
+                                <span style="font-weight:500;">Destino activo (visible para usuarios)</span>
+                            </label>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Actions -->
+                    <div class="row" style="margin-top:20px;margin-bottom:0;">
+                        <div class="col s12" style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="submit" class="btn green darken-2 waves-effect">
+                                <i class="material-icons left">{{ 'save' if mode == 'editar' else 'add' }}</i>
+                                {{ 'Guardar Cambios' if mode == 'editar' else 'Crear Destino' }}
+                            </button>
+                            <a href="{{ url_for('admin.destinos_lista') }}" class="btn-flat grey-text waves-effect">
+                                <i class="material-icons left">arrow_back</i>Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Card -->
+    <div class="col s12 m10 l4">
+        <div class="card z-depth-1" style="position:sticky;top:80px;">
+            <div class="card-image">
+                <img id="img-preview" src="{{ d.imagen_url if d.imagen_url else 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=60' }}" alt="Preview">
+                <span class="card-title text-shadow">{{ d.nombre if d.nombre else 'Nombre del destino' }}</span>
+            </div>
+            <div class="card-content" style="padding:12px 15px;">
+                <p id="preview-municipio" class="grey-text" style="margin:0;">{{ d.municipio if d.municipio else 'Municipio' }}</p>
+                <p id="preview-desc" class="grey-text text-darken-1" style="font-size:0.85rem;margin-top:6px;">{{ d.descripcion_corta if d.descripcion_corta else 'La descripción corta aparecerá aquí...' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block admin_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Image URL live preview
+    var imgInput = document.getElementById('imagen_url');
+    var imgPreview = document.getElementById('img-preview');
+    if (imgInput && imgPreview) {
+        imgInput.addEventListener('input', function() {
+            if (this.value.trim()) imgPreview.src = this.value.trim();
+        });
+    }
+    // Name live preview
+    var nombreInput = document.getElementById('nombre');
+    var nombreTitle = document.querySelector('.card-title.text-shadow');
+    if (nombreInput && nombreTitle) {
+        nombreInput.addEventListener('input', function() {
+            nombreTitle.textContent = this.value.trim() || 'Nombre del destino';
+        });
+    }
+    // Municipio live preview
+    var municipioInput = document.getElementById('municipio');
+    var municipioPreview = document.getElementById('preview-municipio');
+    if (municipioInput && municipioPreview) {
+        municipioInput.addEventListener('input', function() {
+            municipioPreview.textContent = this.value.trim() || 'Municipio';
+        });
+    }
+    // Description live preview
+    var descInput = document.getElementById('descripcion_corta');
+    var descPreview = document.getElementById('preview-desc');
+    if (descInput && descPreview) {
+        descInput.addEventListener('input', function() {
+            descPreview.textContent = this.value.trim() || 'La descripción corta aparecerá aquí...';
+        });
+    }
+});
+</script>
+{% endblock %}

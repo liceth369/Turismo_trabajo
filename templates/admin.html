@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block title %}Panel Admin - Chocó Turismo{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Admin Banner -->
+        <div class="row">
+            <div class="col s12">
+                <div class="card-panel blue darken-2 white-text welcome-banner">
+                    <div class="row valign-wrapper" style="margin-bottom: 0;">
+                        <div class="col s8">
+                            <h4 style="margin: 0;"><i class="material-icons left">admin_panel_settings</i>Panel de Administración</h4>
+                            <p class="white-text" style="opacity: 0.9; margin-top: 5px;">Gestiona los usuarios del Directorio Turístico del Chocó.</p>
+                        </div>
+                        <div class="col s4 right-align">
+                            <i class="material-icons" style="font-size: 4rem; opacity: 0.4;">settings</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="row">
+            <div class="col s12 m4">
+                <div class="card-panel center-align hoverable stat-mini green lighten-1 white-text">
+                    <i class="material-icons medium">group</i>
+                    <h4>{{ stats.total }}</h4>
+                    <p>Total Usuarios</p>
+                </div>
+            </div>
+            <div class="col s12 m4">
+                <div class="card-panel center-align hoverable stat-mini blue lighten-1 white-text">
+                    <i class="material-icons medium">admin_panel_settings</i>
+                    <h4>{{ stats.admins }}</h4>
+                    <p>Administradores</p>
+                </div>
+            </div>
+            <div class="col s12 m4">
+                <div class="card-panel center-align hoverable stat-mini amber lighten-1 black-text">
+                    <i class="material-icons medium">person</i>
+                    <h4>{{ stats.usuarios }}</h4>
+                    <p>Usuarios</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="row">
+            <div class="col s12">
+                <div class="card hoverable">
+                    <div class="card-content">
+                        <span class="card-title blue-text text-darken-1">
+                            <i class="material-icons left">people</i>Gestión de Usuarios
+                        </span>
+
+                        <!-- Desktop Table -->
+                        <div class="hide-on-med-and-down">
+                            <table class="striped highlight responsive-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Apellido</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                        <th>Registro</th>
+                                        <th class="center-align">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for usuario in usuarios %}
+                                    <tr>
+                                        <td>{{ usuario.id }}</td>
+                                        <td><strong>{{ usuario.nombre }}</strong></td>
+                                        <td>{{ usuario.apellido }}</td>
+                                        <td>{{ usuario.email }}</td>
+                                        <td>
+                                            {% if usuario.rol == 'administrador' %}
+                                                <span class="badge blue white-text">Admin</span>
+                                            {% else %}
+                                                <span class="badge green white-text">Usuario</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="grey-text">{{ usuario.fecha_registro }}</td>
+                                        <td class="center-align">
+                                            {% if usuario.id != session.user_id %}
+                                                <form method="POST" action="{{ url_for('toggle_role', user_id=usuario.id) }}" style="display:inline;">
+                                                    <button type="submit" class="btn-small waves-effect waves-light blue lighten-1 tooltipped" data-position="top" data-tooltip="Cambiar rol" style="margin-right:5px;">
+                                                        <i class="material-icons tiny">swap_horiz</i>
+                                                    </button>
+                                                </form>
+                                                <button class="btn-small waves-effect waves-light red darken-1 tooltipped modal-trigger" data-target="delete-modal-{{ usuario.id }}" data-position="top" data-tooltip="Eliminar">
+                                                    <i class="material-icons tiny">delete</i>
+                                                </button>
+                                            {% else %}
+                                                <span class="grey-text text-lighten-1"><em>Tú</em></span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Mobile Cards -->
+                        <div class="hide-on-large-only">
+                            {% for usuario in usuarios %}
+                            <div class="card-panel" style="margin-bottom: 10px;">
+                                <div class="row valign-wrapper" style="margin-bottom: 0;">
+                                    <div class="col s8">
+                                        <h6 class="green-text text-darken-1"><strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong></h6>
+                                        <p class="grey-text" style="font-size: 0.85rem;">{{ usuario.email }}</p>
+                                        {% if usuario.rol == 'administrador' %}
+                                            <span class="badge blue white-text">Admin</span>
+                                        {% else %}
+                                            <span class="badge green white-text">Usuario</span>
+                                        {% endif %}
+                                        <p class="grey-text" style="font-size: 0.75rem;">{{ usuario.fecha_registro }}</p>
+                                    </div>
+                                    <div class="col s4 right-align">
+                                        {% if usuario.id != session.user_id %}
+                                            <form method="POST" action="{{ url_for('toggle_role', user_id=usuario.id) }}" style="display:inline;">
+                                                <button type="submit" class="btn-small waves-effect waves-light blue lighten-1" style="margin-bottom:5px;">
+                                                    <i class="material-icons tiny">swap_horiz</i>
+                                                </button>
+                                            </form>
+                                            <button class="btn-small waves-effect waves-light red darken-1 modal-trigger" data-target="delete-modal-{{ usuario.id }}">
+                                                <i class="material-icons tiny">delete</i>
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modals -->
+    {% for usuario in usuarios %}
+        {% if usuario.id != session.user_id %}
+        <div id="delete-modal-{{ usuario.id }}" class="modal">
+            <div class="modal-content">
+                <h5 class="red-text"><i class="material-icons left">warning</i>Eliminar Usuario</h5>
+                <p>¿Estás seguro de que deseas eliminar a <strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong> ({{ usuario.email }})?</p>
+                <p class="grey-text">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="#!" class="modal-close waves-effect waves-grey btn-flat">Cancelar</a>
+                <form method="POST" action="{{ url_for('delete_user', user_id=usuario.id) }}" style="display:inline;">
+                    <button type="submit" class="waves-effect waves-red btn red darken-1">
+                        <i class="material-icons left">delete</i>Eliminar
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+</section>
+{% endblock %}

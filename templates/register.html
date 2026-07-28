@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Registro - Chocó Turismo{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m10 offset-m1 l8 offset-l2">
+                <div class="card auth-card hoverable">
+                    <div class="card-content">
+                        <div class="auth-header center-align">
+                            <div class="auth-icon-wrapper blue lighten-1">
+                                <i class="material-icons large white-text">person_add</i>
+                            </div>
+                            <h4 class="blue-text text-darken-1">Crear Cuenta</h4>
+                            <p class="grey-text">Únete al Directorio Turístico del Chocó</p>
+                        </div>
+
+                        <form id="register-form" class="auth-form" method="POST" action="{{ url_for('auth.register') }}" novalidate>
+                            <div class="row" style="margin-bottom: 0;">
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix green-text">person</i>
+                                    <input id="nombre" name="nombre" type="text" class="validate" required value="{{ nombre if nombre else '' }}">
+                                    <label for="nombre" class="{% if nombre %}active{% endif %}">Nombre</label>
+                                    <span class="helper-text" data-error="Ingresa tu nombre" data-success=""></span>
+                                </div>
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix green-text">person</i>
+                                    <input id="apellido" name="apellido" type="text" class="validate" required value="{{ apellido if apellido else '' }}">
+                                    <label for="apellido" class="{% if apellido %}active{% endif %}">Apellido</label>
+                                    <span class="helper-text" data-error="Ingresa tu apellido" data-success=""></span>
+                                </div>
+                                <div class="input-field col s12">
+                                    <i class="material-icons prefix blue-text">email</i>
+                                    <input id="email" name="email" type="email" class="validate" required value="{{ email if email else '' }}">
+                                    <label for="email" class="{% if email %}active{% endif %}">Correo Electrónico</label>
+                                    <span class="helper-text" data-error="Ingresa un correo válido" data-success=""></span>
+                                </div>
+                                <div class="input-field col s12 m6" style="position:relative;">
+                                    <i class="material-icons prefix amber-text text-darken-2">lock</i>
+                                    <input id="password" name="password" type="password" class="validate" required>
+                                    <label for="password">Contraseña</label>
+                                    <i class="material-icons toggle-password" data-target="password">visibility_off</i>
+                                </div>
+                                <div class="input-field col s12 m6" style="position:relative;">
+                                    <i class="material-icons prefix amber-text text-darken-2">lock</i>
+                                    <input id="password2" name="password2" type="password" class="validate" required>
+                                    <label for="password2">Confirmar Contraseña</label>
+                                    <i class="material-icons toggle-password" data-target="password2">visibility_off</i>
+                                </div>
+                            </div>
+
+                            <!-- Password Strength Bar -->
+                            <div id="password-strength" style="display: none; margin: 8px 0 12px;">
+                                <div class="progress" style="height: 6px;">
+                                    <div id="strength-bar" class="determinate" style="width: 0%;"></div>
+                                </div>
+                                <p id="strength-text" class="grey-text" style="font-size: 0.8rem; margin-top: 5px; font-weight: 500;"></p>
+                            </div>
+
+                            <!-- Password Requirements -->
+                            <div class="password-requirements grey lighten-4" style="padding: 14px 18px; border-radius: 10px; margin: 10px 0;">
+                                <p class="grey-text text-darken-2" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 10px;">
+                                    <i class="material-icons tiny" style="vertical-align:middle;">info</i> La contraseña debe tener:
+                                </p>
+                                <div class="row" style="margin-bottom: 0;">
+                                    <div class="col s6">
+                                        <p class="req-item grey-text" data-req="length">
+                                            <i class="material-icons req-icon">cancel</i> 8+ caracteres
+                                        </p>
+                                        <p class="req-item grey-text" data-req="upper">
+                                            <i class="material-icons req-icon">cancel</i> Una mayúscula
+                                        </p>
+                                    </div>
+                                    <div class="col s6">
+                                        <p class="req-item grey-text" data-req="lower">
+                                            <i class="material-icons req-icon">cancel</i> Una minúscula
+                                        </p>
+                                        <p class="req-item grey-text" data-req="number">
+                                            <i class="material-icons req-icon">cancel</i> Un número
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="center-align" style="margin-top: 22px;">
+                                <button class="btn-large green darken-1 waves-effect waves-light auth-btn" type="submit">
+                                    <i class="material-icons left">person_add</i>Crear Cuenta
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-action center-align">
+                        <p class="grey-text">¿Ya tienes cuenta?
+                            <a href="{{ url_for('auth.login') }}" class="green-text text-darken-1">Inicia sesión</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
